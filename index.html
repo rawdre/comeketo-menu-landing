@@ -1053,6 +1053,34 @@ footer .legal {
 @media (max-width: 640px) {
   .lang-btn { padding: 8px 16px !important; font-size: 0.85rem !important; min-width: 68px; }
 }
+
+/* ===== v2.0 visual refresh (Dec 2026) ===== */
+.hero {
+  background:
+    linear-gradient(180deg, rgba(13,20,32,0.55) 0%, rgba(13,20,32,0.35) 40%, rgba(13,20,32,0.92) 100%),
+    url('img/hero.jpg') center 40% / cover no-repeat;
+  min-height: min(78vh, 760px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 90px 20px 70px;
+}
+.hero::before { display: none; }
+.hero h1 { text-shadow: 0 4px 30px rgba(0,0,0,0.55); }
+.hero .tagline { color: #f3ead6; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+.hero-sub { margin: 18px auto 0; max-width: 620px; color: #e9e2d0; font-size: 1.05rem; line-height: 1.6; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+.hero-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+.hero-cta { display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 700; text-decoration: none; letter-spacing: 0.5px; transition: transform .25s, box-shadow .25s; }
+.hero-cta.primary { background: linear-gradient(135deg, var(--gold-light), var(--gold-dark)); color: var(--navy-dark); box-shadow: 0 10px 30px rgba(201,165,78,0.35); }
+.hero-cta.ghost { border: 1.5px solid rgba(255,255,255,0.65); color: #fff; backdrop-filter: blur(6px); background: rgba(255,255,255,0.06); }
+.hero-cta:hover { transform: translateY(-2px); }
+.hero-chip { display: inline-block; margin-top: 22px; padding: 7px 16px; border-radius: 999px; background: rgba(17,24,39,0.6); border: 1px solid rgba(201,165,78,0.45); color: var(--gold-light); font-size: 0.85rem; letter-spacing: 1px; }
+.pkg-card.has-photo { padding: 0 0 22px; }
+.pkg-card.has-photo > :not(.pkg-photo) { margin-left: 24px; margin-right: 24px; }
+.pkg-photo { height: 170px; background-size: cover; background-position: center; border-radius: 16px 16px 0 0; margin-bottom: 16px; position: relative; transition: transform .6s ease; }
+.pkg-photo::after { content: ''; position: absolute; inset: 0; border-radius: 16px 16px 0 0; background: linear-gradient(180deg, transparent 45%, rgba(26,35,50,0.85) 100%); }
+.pkg-card.has-photo .card-emoji { display: none; }
+.pkg-card.has-photo:hover .pkg-photo { transform: scale(1.03); }
+.gaucho-photo { width: 100%; max-width: 560px; height: 230px; margin: 0 auto 16px; border-radius: 14px; background: url('img/rodizio.jpg') center/cover; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.site-version { text-align: center; font-size: 0.75rem; color: var(--gray-500); padding: 18px 0 28px; letter-spacing: 0.5px; }
 </style>
 </head>
 <body>
@@ -1062,6 +1090,12 @@ footer .legal {
   <img src="comeketo-logo.png" alt="Comeketo Catering" class="hero-logo">
   <h1 class="shimmer-text" data-i18n="heroTitle">COMEKETO CATERING</h1>
   <p class="tagline" data-i18n="heroTagline">Brazilian BBQ & Catering</p>
+  <p class="hero-sub">Churrasco grilled on site, buffets, family style and plated dinners for weddings and celebrations across New England. Build your menu and see your price live.</p>
+  <div class="hero-ctas">
+    <a class="hero-cta primary" href="#packages">Build my menu</a>
+    <a class="hero-cta ghost" href="#calculator">See my price</a>
+  </div>
+  <span class="hero-chip">Packages from $27.90 per guest</span>
 </header>
 
 <!-- NAV -->
@@ -1090,53 +1124,57 @@ footer .legal {
     </div>
 
     <div class="packages-grid" id="serviceCards">
-      <div class="pkg-card selected reveal" data-service="churrasco" onclick="selectService(this)">
+      <div class="pkg-card has-photo selected reveal" data-service="churrasco" onclick="selectService(this)">
+        <div class="pkg-photo" style="background-image:url('img/hero.jpg')" role="img" aria-label="churrasco catering"></div>
         <span class="card-emoji">🔥</span>
         <h3 data-i18n="pkgChurrascoName">Brazilian BBQ (Churrasco)</h3>
-        <div class="price">$29.95 – $46.90 <span data-i18n="perPerson">/person</span></div>
+        <div class="price">$32.95 – $51.90 <span data-i18n="perPerson">/person</span></div>
         <div class="details" data-i18n="pkgChurrascoDesc">On-site grilling, upgradeable to Rodizio tableside service with skewers</div>
       </div>
-      <div class="pkg-card reveal" data-service="buffet" onclick="selectService(this)">
+      <div class="pkg-card has-photo reveal" data-service="buffet" onclick="selectService(this)">
+        <div class="pkg-photo" style="background-image:url('img/buffet.jpg')" role="img" aria-label="buffet catering"></div>
         <span class="card-emoji">🍽️</span>
         <h3 data-i18n="pkgBuffetName">Buffet</h3>
-        <div class="price">$24.90 – $37.90 <span data-i18n="perPerson">/person</span></div>
+        <div class="price">$27.90 – $41.90 <span data-i18n="perPerson">/person</span></div>
         <div class="details" data-i18n="pkgBuffetDesc">Self-serve attended — we handle setup, breakdown & refreshing</div>
       </div>
-      <div class="pkg-card reveal" data-service="plated" onclick="selectService(this)">
+      <div class="pkg-card has-photo reveal" data-service="plated" onclick="selectService(this)">
+        <div class="pkg-photo" style="background-image:url('img/plated.jpg')" role="img" aria-label="plated catering"></div>
         <span class="card-emoji">🥂</span>
         <h3 data-i18n="pkgPlatedName">Traditional Plated</h3>
-        <div class="price">$32.40 – $44.10 <span data-i18n="perPerson">/person</span></div>
+        <div class="price">$35.90 – $48.90 <span data-i18n="perPerson">/person</span></div>
         <div class="details" data-i18n="pkgPlatedDesc">Individual seated service — each guest served at table</div>
       </div>
-      <div class="pkg-card reveal" data-service="family" onclick="selectService(this)">
+      <div class="pkg-card has-photo reveal" data-service="family" onclick="selectService(this)">
+        <div class="pkg-photo" style="background-image:url('img/family.jpg')" role="img" aria-label="family catering"></div>
         <span class="card-emoji">👨‍👩‍👧‍👦</span>
         <h3 data-i18n="pkgFamilyName">Family Style</h3>
-        <div class="price">$29.90 – $44.10 <span data-i18n="perPerson">/person</span></div>
+        <div class="price">$35.90 – $48.90 <span data-i18n="perPerson">/person</span></div>
         <div class="details" data-i18n="pkgFamilyDesc">Shared platters at table — hearty portions designed for sharing</div>
       </div>
       <div class="pkg-card reveal" data-service="italian" onclick="selectService(this)">
         <span class="card-emoji">🇮🇹</span>
         <h3>Italian Buffet</h3>
-        <div class="price">$37.90 <span>/person</span></div>
-        <div class="details">Mid-tier specialty menu pricing for now. Meat-forward Italian buffet path with two mains, two starches, and one salad.</div>
+        <div class="price">$35.90 <span>/person</span></div>
+        <div class="details">Chicken parm, sausage &amp; peppers, penne alla vodka and more. Two mains, two starches and a salad.</div>
       </div>
       <div class="pkg-card reveal" data-service="mexican" onclick="selectService(this)">
         <span class="card-emoji">🇲🇽</span>
         <h3>Mexican Buffet</h3>
-        <div class="price">$37.90 <span>/person</span></div>
-        <div class="details">Mid-tier specialty menu pricing for now. Holds the Mexican menu at a live selectable price while you refine the exact dishes later.</div>
+        <div class="price">$35.90 <span>/person</span></div>
+        <div class="details">Latin and Southern comfort: fried chicken, BBQ pulled pork, red beans &amp; rice, candied yams and cornbread.</div>
       </div>
       <div class="pkg-card reveal" data-service="spanish" onclick="selectService(this)">
         <span class="card-emoji">🇪🇸</span>
         <h3>Spanish Buffet</h3>
-        <div class="price">$37.90 <span>/person</span></div>
-        <div class="details">Mid-tier specialty menu pricing for now. Live package pricing now sits directly in the same calculator flow.</div>
+        <div class="price">$35.90 <span>/person</span></div>
+        <div class="details">The same Latin and Southern menu: smothered pork chops, honey-glazed ham, collard greens and more.</div>
       </div>
       <div class="pkg-card reveal" data-service="american" onclick="selectService(this)">
         <span class="card-emoji">🇺🇸</span>
         <h3>American Buffet</h3>
-        <div class="price">$37.90 <span>/person</span></div>
-        <div class="details">Mid-tier specialty menu pricing for now. Built with crowd-pleasing American picks for mixed parties and broad appeal.</div>
+        <div class="price">$35.90 <span>/person</span></div>
+        <div class="details">Crowd-pleasing American picks: herb roasted chicken, BBQ pulled pork, penne alla vodka, mac &amp; cheese.</div>
       </div>
     </div>
 
@@ -1153,11 +1191,11 @@ footer .legal {
             <span class="coming-soon-badge">LIVE</span>
             <span class="cs-emoji">🇮🇹</span>
             <span class="cs-name" data-i18n="csItalian">Italian Menu</span>
-            <span class="cs-live-price">$37.90 / person</span>
+            <span class="cs-live-price">$35.90 / person</span>
             <span class="cs-toggle-hint">▼ TAP TO SEE MENU</span>
           </div>
           <div class="cs-menu-content" id="cs-menu-italian">
-            <div class="cs-prices-tbd">💰 Mid-tier package live at $37.90 / person</div>
+            <div class="cs-prices-tbd">💰 $35.90 per guest (Full Buffet pricing)</div>
             <div class="cs-category">
               <div class="cs-category-header">🥩 <span data-i18n="csCatMeat">Meat</span> — <span data-i18n="csPick2">Pick 2</span></div>
               <div class="cs-item">Chicken Parmesan</div>
@@ -1193,11 +1231,11 @@ footer .legal {
             <span class="coming-soon-badge">LIVE</span>
             <span class="cs-emoji">🇲🇽</span>
             <span class="cs-name" data-i18n="csMexican">Mexican / Spanish Menu</span>
-            <span class="cs-live-price">$37.90 / person</span>
+            <span class="cs-live-price">$35.90 / person</span>
             <span class="cs-toggle-hint">▼ TAP TO SEE MENU</span>
           </div>
           <div class="cs-menu-content" id="cs-menu-mexican">
-            <div class="cs-prices-tbd">💰 Mid-tier package live at $37.90 / person</div>
+            <div class="cs-prices-tbd">💰 $35.90 per guest (Full Buffet pricing)</div>
             <div class="cs-category">
               <div class="cs-category-header">🥩 <span data-i18n="csCatMeat">Meat</span> — <span data-i18n="csPick2">Pick 2</span></div>
               <div class="cs-item">Fried Chicken (Classic or Spicy)</div>
@@ -1236,11 +1274,11 @@ footer .legal {
             <span class="coming-soon-badge">LIVE</span>
             <span class="cs-emoji">🇺🇸</span>
             <span class="cs-name" data-i18n="csAmerican">American Menu</span>
-            <span class="cs-live-price">$37.90 / person</span>
+            <span class="cs-live-price">$35.90 / person</span>
             <span class="cs-toggle-hint">▼ TAP TO SEE MENU</span>
           </div>
           <div class="cs-menu-content" id="cs-menu-american">
-            <div class="cs-prices-tbd">💰 Mid-tier package live at $37.90 / person</div>
+            <div class="cs-prices-tbd">💰 $35.90 per guest (Full Buffet pricing)</div>
             <div class="cs-category">
               <div class="cs-category-header">🥩 <span data-i18n="csCatMeat">Meat</span> — <span data-i18n="csPick2">Pick 2</span></div>
               <div class="cs-item">BBQ Pulled Pork</div>
@@ -1309,9 +1347,9 @@ footer .legal {
       </h3>
       <div class="collapsible-body open">
         <div class="menu-grid" data-category="appetizer" data-section="cold-apps">
-          <label class="menu-item"><input type="checkbox" data-price="2.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Quinoa & Chickpea Salad in Mini Cups</span><span class="badge badge-premium">+$2.50/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="5.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Spanakopita Cups</span><span class="badge badge-premium">+$5.00/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="3.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Stuffed Mushrooms</span><span class="badge badge-premium">+$3.00/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="2.95" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Quinoa & Chickpea Salad in Mini Cups</span><span class="badge badge-premium">+$2.95/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Spanakopita Cups</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="3.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Stuffed Mushrooms</span><span class="badge badge-premium">+$3.50/pp</span></label>
         </div>
       </div>
     </div>
@@ -1323,12 +1361,12 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="appetizer" data-section="hot-apps">
-          <label class="menu-item"><input type="checkbox" data-price="5.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Assorted Croquette</span><span class="badge badge-premium">+$5.00/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="3.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Buffalo Chicken Dip</span><span class="badge badge-premium">+$3.00/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="7.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Chicken Wings</span><span class="badge badge-premium">+$7.00/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="3.75" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Papa Rellena (Mashed potato balls with meat filling)</span><span class="badge badge-premium">+$3.75/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="2.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Fried Polenta (Corn)</span><span class="badge badge-premium">+$2.50/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="2.99" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Garlic Bread or Garlic Parmesan Bread</span><span class="badge badge-premium">+$2.99/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="9.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Assorted Croquette</span><span class="badge badge-premium">+$9.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="3.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Buffalo Chicken Dip</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="7.90" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Chicken Wings</span><span class="badge badge-premium">+$7.90/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="4.25" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Papa Rellena (Mashed potato balls with meat filling)</span><span class="badge badge-premium">+$4.25/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="2.75" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Fried Polenta (Corn)</span><span class="badge badge-premium">+$2.75/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="3.95" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Garlic Bread or Garlic Parmesan Bread</span><span class="badge badge-premium">+$3.95/pp</span></label>
         </div>
       </div>
     </div>
@@ -1340,9 +1378,9 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="appetizer" data-section="seafood-apps">
-          <label class="menu-item"><input type="checkbox" data-price="5.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Garlic Shrimp</span><span class="badge badge-premium">+$5.00/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="7.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Grilled Tequila Lime Shrimp</span><span class="badge badge-premium">+$7.00/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="9.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Scallops & Bacon</span><span class="badge badge-premium">+$9.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Garlic Shrimp</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="7.75" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Grilled Tequila Lime Shrimp</span><span class="badge badge-premium">+$7.75/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="9.95" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Scallops & Bacon</span><span class="badge badge-premium">+$9.95/pp</span></label>
         </div>
       </div>
     </div>
@@ -1354,11 +1392,11 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="appetizer" data-section="croquettes">
-          <label class="menu-item"><input type="checkbox" data-price="8.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Assorted Croquettes (3-in-1 Sampler)</span><span class="badge badge-premium">+$8.50/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="3.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Beef & Yuca Croquettes</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="3.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Corn & Cheese Croquettes</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="3.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Chicken & Cheese Croquettes</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="3.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Chicken Only Croquettes (Coxinha)</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="9.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Assorted Croquettes (3-in-1 Sampler)</span><span class="badge badge-premium">+$9.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="3.95" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Beef & Yuca Croquettes</span><span class="badge badge-premium">+$3.95/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="3.95" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Corn & Cheese Croquettes</span><span class="badge badge-premium">+$3.95/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="3.95" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Chicken & Cheese Croquettes</span><span class="badge badge-premium">+$3.95/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="3.95" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Chicken Only Croquettes (Coxinha)</span><span class="badge badge-premium">+$3.95/pp</span></label>
         </div>
       </div>
     </div>
@@ -1370,8 +1408,8 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="appetizer" data-section="pao-de-queijo">
-          <label class="menu-item"><input type="checkbox" data-price="2.99" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Parmesan Garlic Pão de Queijo</span><span class="badge badge-premium">+$2.99/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="2.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Traditional Classic Pão de Queijo</span><span class="badge badge-premium">+$2.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="3.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Parmesan Garlic Pão de Queijo</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="2.75" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Traditional Classic Pão de Queijo</span><span class="badge badge-premium">+$2.75/pp</span></label>
         </div>
       </div>
     </div>
@@ -1383,10 +1421,10 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="appetizer" data-section="turnovers">
-          <label class="menu-item"><input type="checkbox" data-price="2.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Beef Mini Turnovers</span><span class="badge badge-premium">+$2.50/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="2.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Cheese Mini Turnovers</span><span class="badge badge-premium">+$2.50/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="2.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Chicken Mini Turnovers</span><span class="badge badge-premium">+$2.50/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="5.95" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Mini Turnover Sampler (3-in-1 Appetizer)</span><span class="badge badge-premium">+$5.95/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="2.75" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Beef Mini Turnovers</span><span class="badge badge-premium">+$2.75/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="2.75" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Cheese Mini Turnovers</span><span class="badge badge-premium">+$2.75/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="2.75" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Chicken Mini Turnovers</span><span class="badge badge-premium">+$2.75/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="8.25" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Mini Turnover Sampler (3-in-1 Appetizer)</span><span class="badge badge-premium">+$8.25/pp</span></label>
         </div>
       </div>
     </div>
@@ -1398,10 +1436,10 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="appetizer" data-section="meatballs">
-          <label class="menu-item"><input type="checkbox" data-price="5.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">BBQ Meatballs</span><span class="badge badge-premium">+$5.00/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="5.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Italian Meatballs</span><span class="badge badge-premium">+$5.00/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="5.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Swedish Meatballs</span><span class="badge badge-premium">+$5.00/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="5.00" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Sweet & Sour Meatballs</span><span class="badge badge-premium">+$5.00/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">BBQ Meatballs</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Italian Meatballs</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Swedish Meatballs</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="appetizer" onchange="onAddonSelect(this)"><span class="name">Sweet & Sour Meatballs</span><span class="badge badge-premium">+$5.50/pp</span></label>
         </div>
       </div>
     </div>
@@ -1424,15 +1462,15 @@ footer .legal {
       </h3>
       <div class="collapsible-body open">
         <div class="menu-grid" data-category="side" data-section="br-sides">
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Beans</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Tropeiro Beans</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Garlic Mashed Potatoes</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Collard Greens</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Yuca</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Plantains</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Brazilian Risotto (Piamontese Rice)</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Garlic Bread</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Beans</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Tropeiro Beans</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Garlic Mashed Potatoes</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Collard Greens</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="4.25" data-type="side" onchange="onMenuSelect(this)"><span class="name">Yuca</span><span class="badge badge-premium">+$4.25/pp</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Plantains</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Brazilian Risotto (Piamontese Rice)</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Garlic Bread</span><span class="badge badge-standard">NO UPCHARGE</span></label>
         </div>
       </div>
     </div>
@@ -1444,29 +1482,29 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="side" data-section="trad-sides">
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Baked Potatoes</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Oven Roasted Potatoes</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Spanish Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Spinach Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Brown Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Wild Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Couscous</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Quinoa</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Carrots (savory/tarragon/glazed)</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Sautéed Green Beans</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Summer Squash & Zucchini</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Broccoli</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Cauliflower</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Vegetable Medley</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Mac & Cheese</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="side" onchange="onMenuSelect(this)"><span class="name">Asparagus & Broccoli Mix</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="2.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Scalloped Potatoes</span><span class="badge badge-premium">+$2.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="2.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Twice Baked Potatoes</span><span class="badge badge-premium">+$2.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="2.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Mashed Potato Casserole</span><span class="badge badge-premium">+$2.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="2.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Confetti Rice</span><span class="badge badge-premium">+$2.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="2.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Risotto</span><span class="badge badge-premium">+$2.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Steamed Asparagus</span><span class="badge badge-premium">+$3.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="side" onchange="onMenuSelect(this)"><span class="name">Papa Rellena</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Baked Potatoes</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Oven Roasted Potatoes</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Spanish Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Spinach Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Brown Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Wild Rice</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Couscous</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Quinoa</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Carrots (savory/tarragon/glazed)</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Sautéed Green Beans</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Summer Squash & Zucchini</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Broccoli</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Cauliflower</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Vegetable Medley</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="side" onchange="onMenuSelect(this)"><span class="name">Mac & Cheese</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="side" onchange="onMenuSelect(this)"><span class="name">Asparagus & Broccoli Mix</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="2.50" data-type="side" onchange="onMenuSelect(this)"><span class="name">Scalloped Potatoes</span><span class="badge badge-premium">+$2.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="2.50" data-type="side" onchange="onMenuSelect(this)"><span class="name">Twice Baked Potatoes</span><span class="badge badge-premium">+$2.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="2.50" data-type="side" onchange="onMenuSelect(this)"><span class="name">Mashed Potato Casserole</span><span class="badge badge-premium">+$2.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="2.50" data-type="side" onchange="onMenuSelect(this)"><span class="name">Confetti Rice</span><span class="badge badge-premium">+$2.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="2.50" data-type="side" onchange="onMenuSelect(this)"><span class="name">Risotto</span><span class="badge badge-premium">+$2.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="side" onchange="onMenuSelect(this)"><span class="name">Steamed Asparagus</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="side" onchange="onMenuSelect(this)"><span class="name">Papa Rellena</span><span class="badge badge-premium">+$3.90/pp</span></label>
         </div>
       </div>
     </div>
@@ -1478,21 +1516,21 @@ footer .legal {
       </h3>
       <div class="collapsible-body open">
         <div class="menu-grid" data-category="protein" data-section="churrasco-mains">
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Top Sirloin</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Flank Steak w/ Chimichurri</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Garlic Prime Sirloin</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken Wrapped in Bacon</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken Wings</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Brazilian Style Sausage</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pork Loin w/ Garlic Butter</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Garlic Steak</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="2.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Leg of Lamb</span><span class="badge badge-premium">+$2.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Prime Sirloin (Picanha)</span><span class="badge badge-premium">+$3.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Garlic Prime Sirloin ★</span><span class="badge badge-premium">+$3.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="5.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef Short Ribs</span><span class="badge badge-premium">+$5.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="7.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Lamb Chops</span><span class="badge badge-premium">+$7.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="8.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Filet Mignon</span><span class="badge badge-premium">+$8.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="9.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Ribeye</span><span class="badge badge-premium">+$9.00/pp</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Top Sirloin</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Flank Steak w/ Chimichurri</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Garlic Prime Sirloin</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken Wrapped in Bacon</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken Wings</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Brazilian Style Sausage</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pork Loin w/ Garlic Butter</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Garlic Steak</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="2.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Leg of Lamb</span><span class="badge badge-premium">+$2.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Prime Sirloin (Picanha)</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Garlic Prime Sirloin ★</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="5.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef Short Ribs</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="7.90" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Lamb Chops</span><span class="badge badge-premium">+$7.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="8.90" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Filet Mignon</span><span class="badge badge-premium">+$8.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="6.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Ribeye</span><span class="badge badge-premium">+$6.50/pp</span></label>
         </div>
       </div>
     </div>
@@ -1504,12 +1542,12 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="protein" data-section="beef-mains">
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Roast Beef</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef or Chicken Fajitas</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef Stroganoff</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef Brisket w/ Madeira Sauce</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="7.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Steak Florentine</span><span class="badge badge-premium">+$7.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="10.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef Wellington</span><span class="badge badge-premium">+$10.00/pp</span></label>
+          
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef or Chicken Fajitas</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef Stroganoff</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef Brisket w/ Madeira Sauce</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="7.90" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Steak Florentine</span><span class="badge badge-premium">+$7.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="11.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Beef Wellington</span><span class="badge badge-premium">+$11.00/pp</span></label>
         </div>
       </div>
     </div>
@@ -1521,14 +1559,14 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="protein" data-section="chicken-mains">
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">½ Chicken</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Boneless Chicken</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken or Veal Marsala</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken Pasta Primavera</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken, Beef or Tofu Stir Fry</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken Broccoli Fettuccine Alfredo</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Coq Au Vin</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Oven Roasted Garlic & Rosemary Chicken</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">½ Chicken</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Boneless Chicken</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="2.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken Marsala</span><span class="badge badge-premium">+$2.50/pp</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken Pasta Primavera</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken, Beef or Tofu Stir Fry</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Chicken Broccoli Fettuccine Alfredo</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="4.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Coq Au Vin</span><span class="badge badge-premium">+$4.50/pp</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Oven Roasted Garlic & Rosemary Chicken</span><span class="badge badge-standard">NO UPCHARGE</span></label>
         </div>
       </div>
     </div>
@@ -1540,10 +1578,10 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="protein" data-section="pork-mains">
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pork Sausage</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pork Tenderloin</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pork Chops</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="6.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pig Roast</span><span class="badge badge-premium">+$6.50/pp</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pork Sausage</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pork Tenderloin</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pork Chops</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          
         </div>
       </div>
     </div>
@@ -1555,12 +1593,12 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="protein" data-section="seafood-mains">
-          <label class="menu-item premium"><input type="checkbox" data-price="8.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Salmon</span><span class="badge badge-premium">+$8.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="9.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Sea Bass</span><span class="badge badge-premium">+$9.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="9.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Haddock</span><span class="badge badge-premium">+$9.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="10.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Sesame Soy Tilapia</span><span class="badge badge-premium">+$10.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="10.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Baked Stuffed Seafood</span><span class="badge badge-premium">+$10.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="11.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Tuna Steaks</span><span class="badge badge-premium">+$11.00/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="4.95" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Salmon</span><span class="badge badge-premium">+$4.95/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="9.90" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Sea Bass</span><span class="badge badge-premium">+$9.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="4.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Haddock</span><span class="badge badge-premium">+$4.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Sesame Soy Tilapia</span><span class="badge badge-premium">+$3.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="5.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Baked Stuffed Seafood</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="12.25" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Tuna Steaks</span><span class="badge badge-premium">+$12.25/pp</span></label>
         </div>
       </div>
     </div>
@@ -1572,14 +1610,14 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="protein" data-section="veg-mains">
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Tofu Steaks</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Stuffed Peppers</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Radicchio Cups</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Stuffed Eggplant</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Lentil Loaf</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Vegetable Lasagna</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Cauliflower Steak</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pasta Primavera</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Tofu Steaks</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Stuffed Peppers</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Radicchio Cups</span><span class="badge badge-premium">+$3.50/pp</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Stuffed Eggplant</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Lentil Loaf</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Vegetable Lasagna</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Cauliflower Steak</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="protein" onchange="onMenuSelect(this)"><span class="name">Pasta Primavera</span><span class="badge badge-standard">NO UPCHARGE</span></label>
         </div>
       </div>
     </div>
@@ -1591,23 +1629,23 @@ footer .legal {
       </h3>
       <div class="collapsible-body">
         <div class="menu-grid" data-category="salad" data-section="salads">
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Garden Salad</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item standard"><input type="checkbox" data-price="0" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Caesar Salad</span><span class="badge badge-standard">NO UPCHARGE</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Broccoli Salad</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Chef's Salad</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Pasta Salad</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">The Wedge</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Quinoa Chickpea Feta w/ Balsamic</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Vinaigrette Salad</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Spinach Arugula Green Salad</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Potato Salad</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="3.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Roasted Zucchini & Summer Squash</span><span class="badge badge-premium">+$3.50/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="4.00" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Quinoa Spinach Salad</span><span class="badge badge-premium">+$4.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="4.00" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Mango & Mint Salad</span><span class="badge badge-premium">+$4.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="4.25" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Brazilian Tropical Corn Salad</span><span class="badge badge-premium">+$4.25/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="5.00" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Asian Vegetable Salad</span><span class="badge badge-premium">+$5.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="6.00" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Beet & Radish Salad</span><span class="badge badge-premium">+$6.00/pp</span></label>
-          <label class="menu-item premium"><input type="checkbox" data-price="6.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Brazilian Chicken Salad (Salpicão)</span><span class="badge badge-premium">+$6.50/pp</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Garden Salad</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item standard"><input type="checkbox" data-price="0.00" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Caesar Salad</span><span class="badge badge-standard">NO UPCHARGE</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Broccoli Salad</span><span class="badge badge-premium">+$3.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Chef's Salad</span><span class="badge badge-premium">+$3.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Pasta Salad</span><span class="badge badge-premium">+$3.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="salad" onchange="onMenuSelect(this)"><span class="name">The Wedge</span><span class="badge badge-premium">+$3.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Quinoa Chickpea Feta w/ Balsamic</span><span class="badge badge-premium">+$3.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Vinaigrette Salad</span><span class="badge badge-premium">+$3.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Spinach Arugula Green Salad</span><span class="badge badge-premium">+$3.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="3.90" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Potato Salad</span><span class="badge badge-premium">+$3.90/pp</span></label>
+          
+          <label class="menu-item premium"><input type="checkbox" data-price="4.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Quinoa Spinach Salad</span><span class="badge badge-premium">+$4.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="4.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Mango & Mint Salad</span><span class="badge badge-premium">+$4.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="4.75" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Brazilian Tropical Corn Salad</span><span class="badge badge-premium">+$4.75/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="5.50" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Asian Vegetable Salad</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="6.90" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Beet & Radish Salad</span><span class="badge badge-premium">+$6.90/pp</span></label>
+          <label class="menu-item premium"><input type="checkbox" data-price="7.25" data-type="salad" onchange="onMenuSelect(this)"><span class="name">Brazilian Chicken Salad (Salpicão)</span><span class="badge badge-premium">+$7.25/pp</span></label>
         </div>
       </div>
     </div>
@@ -1629,12 +1667,12 @@ footer .legal {
       </h3>
       <div class="collapsible-body open">
         <div class="menu-grid" data-category="dessert" data-section="desserts">
-          <label class="menu-item"><input type="checkbox" data-price="4.95" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Flan</span><span class="badge badge-premium">+$4.95/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="4.95" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Brigadeiro</span><span class="badge badge-premium">+$4.95/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="4.95" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Chocolate Truffle</span><span class="badge badge-premium">+$4.95/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="4.95" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Passion Fruit Mousse</span><span class="badge badge-premium">+$4.95/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="4.95" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Chocolate Mousse</span><span class="badge badge-premium">+$4.95/pp</span></label>
-          <label class="menu-item"><input type="checkbox" data-price="4.95" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Grilled Pineapple w/ Cinnamon Sugar</span><span class="badge badge-premium">+$4.95/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Flan</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Brigadeiro</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Chocolate Truffle</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Passion Fruit Mousse</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Chocolate Mousse</span><span class="badge badge-premium">+$5.50/pp</span></label>
+          <label class="menu-item"><input type="checkbox" data-price="5.50" data-type="dessert" onchange="onAddonSelect(this)"><span class="name">Grilled Pineapple w/ Cinnamon Sugar</span><span class="badge badge-premium">+$5.50/pp</span></label>
           <div class="cookie-info-card">
             <div style="display:flex;align-items:center;gap:10px;">
               <span style="font-size:1.5rem;">🍪</span>
@@ -1685,13 +1723,14 @@ footer .legal {
       <!-- Gaucho's Style Toggle (only for Churrasco) -->
       <div id="gauchoStyleSection" style="display:none;margin-bottom:20px;">
         <div style="text-align:center;padding:20px;background:rgba(201,165,78,0.08);border:1px solid rgba(201,165,78,0.25);border-radius:15px;">
+          <div class="gaucho-photo" role="img" aria-label="Gaucho carving picanha tableside"></div>
           <div onclick="toggleGauchoStyleToggle()" style="display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;">
             <input type="checkbox" id="gauchoStyleToggle" onchange="toggleGauchoStyle()" style="display:none;">
             <div class="gaucho-toggle-btn" style="background:var(--navy);color:var(--gold);border:2px solid var(--gold);padding:15px 30px;border-radius:12px;font-size:1.1rem;font-weight:700;transition:all 0.3s;box-shadow:0 4px 15px rgba(201,165,78,0.2);">
               <span data-i18n="gauchoTitle">🔥 Gaucho's Style — Tableside Meat Carving</span>
             </div>
             <div style="font-size:0.9rem;color:var(--gray-400);text-align:center;max-width:400px;" data-i18n="gauchoDesc">Our gauchos carve premium meats directly onto your plate — the authentic Brazilian steakhouse experience</div>
-            <div class="price-badge">+$20.00/pp</div>
+            <div class="price-badge">Tableside staffing $22/guest</div>
           </div>
         </div>
       </div>
@@ -1755,12 +1794,12 @@ footer .legal {
             <label class="upgrade-item">
               <input type="checkbox" id="champagneUpgrade" onchange="onBarUpgradeSelect(this)">
               <span class="up-name">Champagne Service</span>
-              <span class="up-price">$3.99/pp</span>
+              <span class="up-price">$4.50/pp</span>
             </label>
             <label class="upgrade-item">
               <input type="checkbox" id="bartenderUpgrade" onchange="onBarUpgradeSelect(this)">
-              <span class="up-name">Bartender Staffing Block</span>
-              <span class="up-price">$100 fixed</span>
+              <span class="up-name">Additional Bartender</span>
+              <span class="up-price">$195 fixed</span>
             </label>
           </div>
         </div>
@@ -1845,77 +1884,77 @@ const packages = {
     name: 'Brazilian BBQ (Churrasco)',
     emoji: '🔥',
     tiers: [
-      { name: 'Mini Churrasco', meats: 1, sides: 2, salads: 1, price: 29.95 },
-      { name: 'Full Churrasco', meats: 2, sides: 3, salads: 1, price: 36.90 },
-      { name: 'Deluxe Churrasco', meats: 3, sides: 3, salads: 1, price: 41.90 },
-      { name: 'Supreme Churrasco', meats: 4, sides: 3, salads: 1, price: 46.90 }
+      { name: 'Mini Churrasco', meats: 1, sides: 2, salads: 1, price: 32.95 },
+      { name: 'Full Churrasco', meats: 2, sides: 3, salads: 1, price: 40.90 },
+      { name: 'Deluxe Churrasco', meats: 3, sides: 3, salads: 1, price: 46.90 },
+      { name: 'Supreme Churrasco', meats: 4, sides: 3, salads: 1, price: 51.90 }
     ]
   },
   buffet: {
     name: 'Buffet',
     emoji: '🍽️',
     tiers: [
-      { name: 'Mini Buffet', meats: 1, sides: 2, salads: 1, price: 24.90 },
-      { name: 'Full Buffet', meats: 2, sides: 3, salads: 1, price: 31.90 },
-      { name: 'Deluxe Buffet', meats: 3, sides: 3, salads: 1, price: 37.90 }
+      { name: 'Mini Buffet', meats: 1, sides: 2, salads: 1, price: 27.90 },
+      { name: 'Full Buffet', meats: 2, sides: 3, salads: 1, price: 35.90 },
+      { name: 'Deluxe Buffet', meats: 3, sides: 3, salads: 1, price: 41.90 }
     ]
   },
   plated: {
     name: 'Traditional Plated',
     emoji: '🥂',
     tiers: [
-      { name: 'Mini Plated', meats: 1, sides: 2, salads: 1, price: 32.40 },
-      { name: 'Full Plated', meats: 2, sides: 4, salads: 1, price: 38.40 },
-      { name: 'Deluxe Plated', meats: 3, sides: 6, salads: 1, price: 44.10 }
+      { name: 'Mini Plated', meats: 1, sides: 2, salads: 1, price: 35.90 },
+      { name: 'Full Plated', meats: 2, sides: 4, salads: 1, price: 42.90 },
+      { name: 'Deluxe Plated', meats: 3, sides: 6, salads: 1, price: 48.90 }
     ]
   },
   family: {
     name: 'Family Style',
     emoji: '👨‍👩‍👧‍👦',
     tiers: [
-      { name: 'Mini Family', meats: 1, sides: 2, salads: 1, price: 29.90 },
-      { name: 'Full Family', meats: 2, sides: 4, salads: 1, price: 35.90 },
-      { name: 'Deluxe Family', meats: 3, sides: 6, salads: 1, price: 44.10 }
+      { name: 'Mini Family', meats: 1, sides: 2, salads: 1, price: 35.90 },
+      { name: 'Full Family', meats: 2, sides: 4, salads: 1, price: 42.90 },
+      { name: 'Deluxe Family', meats: 3, sides: 6, salads: 1, price: 48.90 }
     ]
   },
   italian: {
     name: 'Italian Buffet',
     emoji: '🇮🇹',
     tiers: [
-      { name: 'Italian Mid Tier', meats: 2, sides: 2, salads: 1, price: 37.90 }
+      { name: 'Italian Mid Tier', meats: 2, sides: 2, salads: 1, price: 35.90 }
     ]
   },
   mexican: {
     name: 'Mexican Buffet',
     emoji: '🇲🇽',
     tiers: [
-      { name: 'Mexican Mid Tier', meats: 2, sides: 2, salads: 1, price: 37.90 }
+      { name: 'Mexican Mid Tier', meats: 2, sides: 2, salads: 1, price: 35.90 }
     ]
   },
   spanish: {
     name: 'Spanish Buffet',
     emoji: '🇪🇸',
     tiers: [
-      { name: 'Spanish Mid Tier', meats: 2, sides: 2, salads: 1, price: 37.90 }
+      { name: 'Spanish Mid Tier', meats: 2, sides: 2, salads: 1, price: 35.90 }
     ]
   },
   american: {
     name: 'American Buffet',
     emoji: '🇺🇸',
     tiers: [
-      { name: 'American Mid Tier', meats: 2, sides: 2, salads: 1, price: 37.90 }
+      { name: 'American Mid Tier', meats: 2, sides: 2, salads: 1, price: 35.90 }
     ]
   }
 };
 
 const barPackages = {
   none: { name: 'No Bar Package', price: 0, extraHourPrice: 0 },
-  cash: { name: 'Standard Cash Bar', price: 6.50, extraHourPrice: 1.95 },
-  beerwine: { name: 'Open Bar: Beer & Wine', price: 22.00, extraHourPrice: 7.00 },
-  'beerwine-signature': { name: 'Beer & Wine + 3 Signature Drinks', price: 27.00, extraHourPrice: 8.00 },
-  full: { name: 'Open Bar: Full Bar', price: 30.00, extraHourPrice: 8.00 },
-  'full-signature': { name: 'Full Bar + 2 Signature Drinks', price: 35.00, extraHourPrice: 9.00 },
-  brunch: { name: 'Tea, Juices & Mimosas', price: 13.00, extraHourPrice: 0 }
+  cash: { name: 'Standard Cash Bar', price: 7.25, extraHourPrice: 1.95 },
+  beerwine: { name: 'Open Bar: Beer & Wine', price: 24.50, extraHourPrice: 8.50 },
+  'beerwine-signature': { name: 'Beer & Wine + 3 Signature Drinks', price: 29.70, extraHourPrice: 9.90 },
+  full: { name: 'Open Bar: Full Bar', price: 33.00, extraHourPrice: 11.00 },
+  'full-signature': { name: 'Full Bar + 2 Signature Drinks', price: 38.50, extraHourPrice: 13.00 },
+  brunch: { name: 'Tea, Juices & Mimosas', price: 14.50, extraHourPrice: 0 }
 };
 
 // ===== STATE =====
@@ -2155,13 +2194,13 @@ function calculate() {
 
   // Calculate extra items beyond tier limits
   const extras = getExtraCounts();
-  const extraProteinCost = extras.protein * 5.00;
-  const extraSaladCost = extras.salad * 3.50;
-  const extraSideCost = extras.side * 3.50;
+  const extraProteinCost = extras.protein * 7.25;
+  const extraSaladCost = extras.salad * 3.95;
+  const extraSideCost = extras.side * 3.95;
 
   // Gaucho's Style
   const gauchoStyle = selectedService === 'churrasco' && document.getElementById('gauchoStyleToggle').checked;
-  const gauchoStyleCost = gauchoStyle ? 20.00 : 0;
+  const gauchoStyleCost = gauchoStyle ? 18.70 : 0; // Rodizio staffing $22/guest vs $3.30 buffet
 
   // Sum appetizer & dessert add-ons
   const addons = getSelectedAddons();
@@ -2172,26 +2211,33 @@ function calculate() {
 
   // Bar packages and upgrades
   const selectedBar = getSelectedBarPackage();
-  const barSetupFixed = selectedBar.key !== 'none' ? 150 : 0;
+  const barSetupFixed = selectedBar.key !== 'none' ? 165 : 0;
   const barExtraHourPP = document.getElementById('barExtraHourUpgrade').checked ? selectedBar.extraHourPrice : 0;
-  const champagnePP = document.getElementById('champagneUpgrade').checked ? 3.99 : 0;
-  const bartenderFixed = document.getElementById('bartenderUpgrade').checked ? 100 : 0;
+  const champagnePP = document.getElementById('champagneUpgrade').checked ? 4.50 : 0;
+  const bartenderFixed = document.getElementById('bartenderUpgrade').checked ? 195 : 0;
   const barPackagePP = selectedBar.price;
   const barUpgradesPP = barExtraHourPP + champagnePP;
   const barFixed = barSetupFixed + bartenderFixed;
 
-  const foodSubtotalPP = basePrice + upgradeTotal + extraProteinCost + extraSaladCost + extraSideCost + gauchoStyleCost + appetizerTotal + dessertTotal;
+  const foodSubtotalPP = basePrice + upgradeTotal + extraProteinCost + extraSaladCost + extraSideCost + appetizerTotal + dessertTotal;
   const subtotalPP = foodSubtotalPP + barPackagePP + barUpgradesPP;
-  const serviceFee = subtotalPP * 0.24;
-  const stateTax = subtotalPP * 0.0625;
-  const localTax = subtotalPP * 0.0075;
-  const tax = stateTax + localTax;
-  // Catering Staff charge: Buffet/Churrasco ≤50 = flat $150, >50 = $3/guest. Plated/Family = always $3/guest. NOT taxed.
+  // Matches the Copilot quote maker (live catalog, Dec 2026): staffing is per guest by
+  // service style with a $195 floor; Rodizio (Gaucho's Style) staffs at $22/guest.
+  // Staffing + bar setup sit in the subtotal, then 24% service & admin, then 7% MA meals tax on that gross.
   const svcKey = selectedService;
-  const isBuffetOrChurrasco = (svcKey === 'churrasco' || svcKey === 'buffet' || svcKey === 'italian' || svcKey === 'mexican' || svcKey === 'spanish');
-  const staffCharge = (isBuffetOrChurrasco && guests <= 50) ? 150 : (3 * guests);
-  const allInPP = subtotalPP + serviceFee + tax;
-  const total = (allInPP * guests) + staffCharge + barFixed;
+  const isBuffetOrChurrasco = !['plated', 'family'].includes(svcKey);
+  const STAFF_RATE = { plated: 27.50, family: 16.50 };
+  const staffRate = (STAFF_RATE[svcKey] || 3.30) + gauchoStyleCost;
+  const STAFF_FLOOR = 195;
+  const staffCharge = Math.max(STAFF_FLOOR, staffRate * guests);
+  const bartendingStaff = selectedBar.key !== 'none' ? Math.max(195, 3 * guests) : 0;
+  const barFixedAll = barFixed + bartendingStaff;
+  const subtotalAll = subtotalPP * guests + staffCharge + barFixedAll;
+  const serviceFee = subtotalAll * 0.24 / guests;
+  const grossPP = (subtotalAll * 1.24) / guests;
+  const stateTax = grossPP * 0.0625;
+  const localTax = grossPP * 0.0075;
+  const total = subtotalAll * 1.24 * 1.07;
 
   document.getElementById('priceBase').textContent = '$' + basePrice.toFixed(2);
   document.getElementById('priceUpgrades').textContent = upgradeTotal > 0 ? '+$' + upgradeTotal.toFixed(2) : '$0.00';
@@ -2234,13 +2280,13 @@ function calculate() {
   document.getElementById('priceDesserts').textContent = dessertTotal > 0 ? '+$' + dessertTotal.toFixed(2) : '$0.00';
   document.getElementById('priceBarPackage').textContent = barPackagePP > 0 ? '+$' + barPackagePP.toFixed(2) : '$0.00';
   document.getElementById('priceBarUpgrades').textContent = (barUpgradesPP > 0 || barFixed > 0)
-    ? '+$' + barUpgradesPP.toFixed(2) + (barFixed > 0 ? ` + $${barFixed.toFixed(2)} fixed` : '')
+    ? '+$' + barUpgradesPP.toFixed(2) + (barFixedAll > 0 ? ` + $${barFixedAll.toFixed(2)} setup & bartending` : '')
     : '$0.00';
   document.getElementById('priceSubPP').textContent = '$' + subtotalPP.toFixed(2);
   document.getElementById('priceService').textContent = '$' + (serviceFee * guests).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   document.getElementById('priceStateTax').textContent = '$' + (stateTax * guests).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   document.getElementById('priceLocalTax').textContent = '$' + (localTax * guests).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  document.getElementById('priceStaff').textContent = '$' + (staffCharge + barFixed).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (barFixed > 0 ? ' incl. bar fixed' : (isBuffetOrChurrasco && guests <= 50 ? ' (min.)' : ''));
+  document.getElementById('priceStaff').textContent = '$' + (staffCharge + barFixedAll).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (barFixedAll > 0 ? ' incl. bar' : (staffCharge === STAFF_FLOOR ? ' (min.)' : ''));
   document.getElementById('priceTotal').textContent = '$' + total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
   // Update summary
@@ -2260,11 +2306,12 @@ function calculate() {
 
   // Update WhatsApp link with details
   let msg = `Hi! I'd like a quote for:\n• ${tier.name}\n• ${guests} guests\n• Estimated total: $${total.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`;
-  if (gauchoStyle) msg += `\n• Gaucho's Style (+$20/pp)`;
+  if (gauchoStyle) msg += `\n• Gaucho's Style / Rodizio (tableside staffing $22/guest)`;
   if (selectedBar.key !== 'none') msg += `\n• Bar: ${selectedBar.name}${barExtraHourPP > 0 ? ` + extra hour ($${barExtraHourPP.toFixed(2)}/pp)` : ''}`;
   if (champagnePP > 0) msg += `\n• Champagne service (+$${champagnePP.toFixed(2)}/pp)`;
   if (barSetupFixed > 0) msg += `\n• Standard bar setup ($${barSetupFixed.toFixed(2)} fixed)`;
-  if (bartenderFixed > 0) msg += `\n• Bartender staffing ($${bartenderFixed.toFixed(2)} fixed)`;
+  if (bartenderFixed > 0) msg += `\n• Additional bartender ($${bartenderFixed.toFixed(2)} fixed)`;
+  if (bartendingStaff > 0) msg += `\n• Bartending staff ($${bartendingStaff.toFixed(2)})`;
   if (proteinNames.length) msg += `\n• Proteins: ${proteinNames.join(', ')}`;
   if (sideNames.length) msg += `\n• Sides: ${sideNames.join(', ')}`;
   if (saladNames.length) msg += `\n• Salads: ${saladNames.join(', ')}`;
@@ -2680,7 +2727,7 @@ function showQuoteModal(e) {
                 <p style="margin:0 0 4px;font-size:13px;color:#444;"><strong>🥗 Sides:</strong> ${sideList}</p>
                 <p style="margin:0 ${appList || desList || gauchoOn ? '4px' : '0'};font-size:13px;color:#444;"><strong>🥬 Salads:</strong> ${saladList}</p>
                 ${selectedBar.key !== 'none' ? `<p style="margin:0 0 4px;font-size:13px;color:#444;"><strong>🍸 Bar:</strong> ${selectedBar.name}</p>` : ''}
-                ${gauchoOn ? `<p style="margin:0 0 4px;font-size:13px;color:#c9a54e;"><strong>🔥 Gaucho's Style:</strong> +$20.00/pp</p>` : ''}
+                ${gauchoOn ? `<p style="margin:0 0 4px;font-size:13px;color:#c9a54e;"><strong>🔥 Gaucho's Style:</strong> tableside staffing $22/guest</p>` : ''}
                 ${appList ? `<p style="margin:0 0 4px;font-size:13px;color:#444;"><strong>🍢 Appetizers:</strong> ${appList}</p>` : ''}
                 ${desList ? `<p style="margin:0;font-size:13px;color:#444;"><strong>🍰 Desserts:</strong> ${desList}</p>` : ''}
               </td>
@@ -2780,5 +2827,6 @@ function showQuoteModal(e) {
   </div>
 </div>
 
+<div class="site-version">v2.0.0 · Prices match the Comeketo quote maker as of Dec 18, 2026</div>
 </body>
 </html>
